@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Page metadata for browsers and search engines -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ask Anthony Kam a question via this contact form."
+    />
+    <meta name="author" content="Anthony Kam" />
+    <title>Ask Me Anything | Anthony Kam's Website</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Top navigation bar -->
+    <header class="navbar">
+      <a class="site-title" href="index.html">Anthony Kam's Website</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">About Me</a></li>
+          <li><a href="hobbies.html">Hobbies</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a class="active" href="askmeanything.html">Ask Me Anything</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section">
+        <h1>Ask Me Anything</h1>
+        <p class="lead">
+          Have a question? Fill out the form below and I'll get back to you.
+        </p>
+
+        <!-- Shown by JavaScript after a successful submit -->
+        <p id="ama-thank-you" class="ama-thank-you" hidden></p>
+
+        <!-- Contact form: name, email, and question -->
+        <form id="ama-form" class="ama-form" action="#" method="get">
+          <!-- Shown by JavaScript if validation fails -->
+          <p id="ama-error" class="ama-error" hidden></p>
+          <label for="ama-name">
+            Name
+            <input
+              id="ama-name"
+              type="text"
+              name="name"
+              placeholder="Your name"
+              required
+            />
+          </label>
+          <label for="ama-email">
+            Email
+            <input
+              id="ama-email"
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+          <label for="ama-question">
+            Your question
+            <textarea
+              id="ama-question"
+              name="question"
+              rows="5"
+              placeholder="What would you like to ask?"
+              required
+            ></textarea>
+          </label>
+          <button type="submit">Send question</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Anthony Kam</p>
+    </footer>
+    <!-- Form validation and thank-you message -->
+    <script src="askmeanything.js"></script>
+  </body>
+</html>

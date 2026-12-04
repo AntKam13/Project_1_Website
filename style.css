@@ -1,0 +1,315 @@
+/* Google Fonts used across the site */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&display=swap");
+
+/* Color variables: light aquamarine base with blue/green accents */
+:root {
+  --aqua: #b8e8e0;
+  --aqua-deep: #7dcdc0;
+  --blue: #2a6f97;
+  --blue-dark: #1b4965;
+  --green: #2d6a4f;
+  --green-soft: #40916c;
+  --cream: #f3fffc;
+  --text: #143642;
+  --muted: #3d5a63;
+}
+
+/* Include padding/border in element width calculations */
+* {
+  box-sizing: border-box;
+}
+
+/* Page background and default text styles */
+body {
+  margin: 0;
+  font-family: "Source Sans 3", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(125, 205, 192, 0.55), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(42, 111, 151, 0.18), transparent 50%),
+    linear-gradient(180deg, var(--aqua) 0%, var(--cream) 38%, #e8f7f3 100%);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Heading font and color */
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", serif;
+  color: var(--blue-dark);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:hover {
+  color: var(--green);
+}
+
+/* Sticky top navigation bar */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: rgba(243, 255, 252, 0.75);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--aqua-deep);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  animation: fade-down 0.6s ease-out;
+}
+
+/* Site name in the top left */
+.site-title {
+  font-family: "Fraunces", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  text-decoration: none;
+}
+
+.site-title:hover {
+  color: var(--green);
+}
+
+/* Horizontal list of page links */
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--blue);
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Highlight the current page link */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--green);
+  border-bottom-color: var(--green-soft);
+}
+
+/* Centered main content area */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  animation: fade-up 0.7s ease-out 0.1s both;
+}
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin: 0 0 0.75rem;
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--green);
+}
+
+.lead,
+.placeholder {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* Responsive image grid for hobbies */
+.image-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+/* Shared image border and hover lift */
+.image-row img,
+.project-image,
+.about-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 3px solid var(--aqua-deep);
+  border-radius: 4px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.image-row img:hover,
+.project-image:hover,
+.about-image:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(27, 73, 101, 0.18);
+}
+
+/* Smaller portrait size on the About page */
+.about-image {
+  max-width: 320px;
+  margin: 1.25rem 0;
+}
+
+/* Bulleted hobby list */
+.hobby-list {
+  padding-left: 1.35rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.hobby-list li {
+  margin-bottom: 0.5rem;
+}
+
+.hobby-list li::marker {
+  color: var(--blue);
+}
+
+/* Spacing between project blocks */
+.project {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--aqua-deep);
+}
+
+.project:last-child {
+  border-bottom: none;
+}
+
+/* Ask Me Anything form layout */
+.ama-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 480px;
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid var(--aqua-deep);
+  border-radius: 6px;
+}
+
+.ama-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.ama-form input,
+.ama-form textarea {
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid var(--aqua-deep);
+  border-radius: 4px;
+  background: var(--cream);
+  color: var(--text);
+}
+
+/* Blue outline when a field is focused */
+.ama-form input:focus,
+.ama-form textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(42, 111, 151, 0.2);
+}
+
+.ama-form button {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.7rem 1.35rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ama-form button:hover {
+  background: var(--green);
+  transform: translateY(-1px);
+}
+
+/* Error message when form validation fails */
+.ama-error {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background: rgba(180, 60, 60, 0.12);
+  border: 2px solid #b03a3a;
+  border-radius: 4px;
+  color: #8a1f1f;
+  font-weight: 600;
+}
+
+/* Success message after a valid submit */
+.ama-thank-you {
+  margin: 1.25rem 0 0;
+  max-width: 480px;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid var(--green-soft);
+  border-radius: 6px;
+  color: var(--green);
+  font-size: 1.15rem;
+  font-weight: 600;
+  animation: fade-up 0.45s ease-out;
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--aqua-deep);
+}
+
+/* Navbar slides down on load */
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Main content fades up on load */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stack navbar items on small screens */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
